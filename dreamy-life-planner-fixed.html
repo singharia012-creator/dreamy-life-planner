@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e9">
+<title>Dreamy Life Planner</title>
+<style>
+:root{--bg:#f7f1e9;--panel:#fffaf4;--panel2:#f0e5dc;--ink:#463b43;--muted:#8c7c80;--accent:#a77f91;--line:#eadbd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;transition:.25s}body.dreamy{--bg:#171426;--panel:#252039;--panel2:#302943;--ink:#f4eefa;--muted:#b9adc9;--accent:#c5a4ec;--line:#403653}body.moonlit{--bg:#101a2b;--panel:#1a2940;--panel2:#263851;--ink:#edf4ff;--muted:#a9bad0;--accent:#a8c6df;--line:#344b65}body.army{--bg:#17112b;--panel:#251b40;--panel2:#342650;--ink:#f7efff;--muted:#c0afd9;--accent:#b99af5;--line:#493768}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:16px;display:grid;grid-template-columns:220px 1fr;gap:18px;min-height:100vh}.sidebar,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.sidebar{height:calc(100vh - 32px);position:sticky;top:16px}.brand{font:24px Georgia;margin:5px 8px 20px}.brand small{display:block;font:10px system-ui;letter-spacing:2px;color:var(--muted);margin-top:5px}.nav{display:grid;gap:5px}.nav button,.bottom-nav button{border:0;background:transparent;color:var(--muted);padding:11px;text-align:left;border-radius:12px}.nav button.active,.nav button:hover,.bottom-nav button.active{background:var(--panel2);color:var(--ink)}.side-bottom{margin-top:20px}.page{display:none}.page.active{display:block}.topbar{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px;color:var(--muted);font-size:12px}.hero{padding:28px;border-radius:22px;background:linear-gradient(120deg,#e9d8d0,#f6e9df,#e8dce9);color:#59464c}.dreamy .hero{background:linear-gradient(120deg,#47365f,#30294d,#5a4770);color:#fff}.moonlit .hero{background:linear-gradient(120deg,#243d5c,#17253d,#506984);color:#fff}.army .hero{background:linear-gradient(120deg,#543b82,#251b48,#7855a8);color:#fff}.hero h1{font:36px Georgia;margin:10px 0}.muted{color:var(--muted);font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-head h2{font:23px Georgia;margin:0}.grid{display:grid;gap:12px}.stats{grid-template-columns:repeat(4,1fr);margin-top:12px}.two{grid-template-columns:repeat(2,1fr)}.stat{font:28px Georgia;margin:8px 0}.card h3{font:19px Georgia;font-weight:400;margin:0 0 8px}.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:5px 0}.add-row{display:flex;gap:7px;margin:10px 0}.add-row .field{flex:1;min-width:0}.btn{border:0;background:var(--accent);color:white;padding:10px 14px;border-radius:10px}.plain{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}.item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.item span{flex:1}.item.done span{text-decoration:line-through;color:var(--muted)}.item button{border:0;background:transparent;color:var(--muted)}.theme-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.theme-choice{background:var(--panel2);border:2px solid var(--line);border-radius:13px;padding:15px;text-align:left;color:var(--ink)}.theme-choice span{display:block;font-size:11px;color:var(--muted);margin-top:5px}.theme-choice.selected{border-color:var(--accent)}textarea.field{min-height:130px;resize:vertical}.bottom-nav{display:none}.notice{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.app{display:block;padding:12px 12px 85px}.sidebar{display:none}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;justify-content:space-around;background:var(--panel);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom))}.bottom-nav button{font-size:10px;text-align:center;padding:8px 5px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.hero{padding:22px}.hero h1{font-size:30px}.topbar{margin-top:8px}.theme-options{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">Dreamy Life<small>YOUR LITTLE UNIVERSE</small></div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ Home</button><button data-page="planner">✎ Daily planner</button><button data-page="calendar">▦ Calendar</button><button data-page="habits">✿ Habits</button><button data-page="goals">☆ Goals</button><button data-page="selfcare">☾ Self-care</button><button data-page="library">▤ My library</button><button data-page="vision">♡ Vision board</button><button data-page="journal">✧ Journal</button><button data-page="settings">⚙ Settings</button>
+ </nav><p class="notice">A gentle space to plan the life you're building.</p>
+</aside>
+<main>
+ <div class="topbar"><span id="todayLabel"></span><button class="btn plain" data-page="settings">⚙ Settings / Theme</button></div>
+ <section class="page active" id="page-home">
+  <div class="hero"><small>A FRESH PAGE, A FRESH BEGINNING</small><h1>Hello, dreamer ✿</h1><p>Little by little, a little becomes a lot.</p></div>
+  <div class="grid stats">
+   <div class="card"><small class="muted">Today's tasks</small><div class="stat" id="taskStat">0/0</div></div>
+   <div class="card"><small class="muted">Habits completed</small><div class="stat" id="habitStat">0/0</div></div>
+   <div class="card"><small class="muted">Books saved</small><div class="stat" id="bookStat">0</div></div>
+   <div class="card"><small class="muted">Goals</small><div class="stat" id="goalStat">0</div></div>
+  </div>
+  <div class="section-head"><h2>Your little overview</h2><button class="btn plain" data-page="planner">Open planner</button></div>
+  <div class="card"><h3>Today's to-dos</h3><div id="homeTasks"></div></div>
+ </section>
+ <section class="page" id="page-planner"><div class="section-head"><h2>Daily planner</h2></div><div class="card"><h3>Tasks for today</h3><div class="add-row"><input class="field" id="taskInput" placeholder="Add a task…"><button class="btn" id="addTask">＋ Add</button></div><div id="taskList"></div></div></section>
+ <section class="page" id="page-calendar"><div class="section-head"><h2>Calendar</h2></div><div class="card"><h3 id="calendarMonth"></h3><div id="calendarGrid" class="grid" style="grid-template-columns:repeat(7,1fr);text-align:center"></div></div></section>
+ <section class="page" id="page-habits"><div class="section-head"><h2>Habits</h2></div><div class="card"><h3>Small promises to yourself</h3><div class="add-row"><input class="field" id="habitInput" placeholder="Add a habit…"><button class="btn" id="addHabit">＋ Add</button></div><div id="habitList"></div></div></section>
+ <section class="page" id="page-goals"><div class="section-head"><h2>Goals</h2></div><div class="card"><h3>Dream it. Plan it. Do it.</h3><div class="add-row"><input class="field" id="goalInput" placeholder="Add a goal…"><button class="btn" id="addGoal">＋ Add</button></div><div id="goalList"></div></div></section>
+ <section class="page" id="page-selfcare"><div class="section-head"><h2>Self-care</h2></div><div class="grid two"><div class="card"><h3>Water tracker 💧</h3><p class="muted">Glasses today</p><div class="stat" id="waterCount">0</div><button class="btn" id="waterPlus">＋ Add a glass</button><button class="btn plain" id="waterMinus">−</button></div><div class="card"><h3>How are you feeling?</h3><select class="field" id="moodSelect"><option value="">Choose your mood</option><option>Happy</option><option>Calm</option><option>Tired</option><option>Anxious</option><option>Motivated</option></select><p class="muted" id="moodSaved"></p></div></div></section>
+ <section class="page" id="page-library"><div class="section-head"><h2>My library</h2></div><div class="card"><h3>Bookshelf</h3><div class="add-row"><input class="field" id="bookInput" placeholder="Add a book title…"><button class="btn" id="addBook">＋ Add</button></div><div id="bookList"></div></div></section>
+ <section class="page" id="page-vision"><div class="section-head"><h2>Vision board</h2></div><div class="card"><h3>My vision for this year</h3><textarea class="field" id="visionNote" placeholder="Describe the life you're working towards…"></textarea><button class="btn" id="saveVision">Save vision</button><span class="muted" id="visionSaved"></span></div></section>
+ <section class="page" id="page-journal"><div class="section-head"><h2>Dear diary…</h2></div><div class="card"><h3>Today's thoughts</h3><textarea class="field" id="journalEntry" placeholder="Today I feel…&#10;Something I'm grateful for…"></textarea><button class="btn" id="saveJournal">Save entry</button><span class="muted" id="journalSaved"></span></div></section>
+ <section class="page" id="page-settings"><div class="section-head"><h2>Settings & themes</h2></div><div class="card"><h3>Choose your theme</h3><div class="theme-options">
+  <button class="theme-choice" data-theme-choice="soft"><strong>🌷 Soft Beige</strong><span>Warm, gentle and minimal</span></button>
+  <button class="theme-choice" data-theme-choice="dreamy"><strong>💜 Dreamy Plum</strong><span>Lavender and dreamy purple</span></button>
+  <button class="theme-choice" data-theme-choice="moonlit"><strong>🌙 Moonlit Dreams</strong><span>Midnight blue, silver and mist</span></button>
+  <button class="theme-choice" data-theme-choice="army"><strong>💜 BTS ARMY · OT7</strong><span>Purple galaxy energy for all seven</span></button>
+ </div><p class="notice">Your theme and planner entries are saved on this device. Changing themes will not erase your entries.</p></div></section>
+</main></div>
+<nav class="bottom-nav"><button class="active" data-page="home">⌂<br>Home</button><button data-page="planner">✎<br>Plan</button><button data-page="habits">✿<br>Habits</button><button data-page="goals">☆<br>Goals</button><button data-page="settings">⚙<br>Settings</button></nav>
+<script>
+const KEY='dreamyPlannerData';
+const defaults={tasks:[],habits:['Drink water','Read 10 pages','Study with focus','Move my body'],goals:[],books:[],water:{},mood:{},vision:'',journal:{},theme:'soft'};
+let data={...defaults};
+try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');data={...defaults,...old};}catch(e){}
+const today=new Date().toISOString().slice(0,10);
+if(!Array.isArray(data.tasks))data.tasks=[];
+if(!Array.isArray(data.habits))data.habits=defaults.habits.slice();
+if(!Array.isArray(data.goals))data.goals=[];
+if(!Array.isArray(data.books))data.books=[];
+if(!data.water||typeof data.water!=='object')data.water={};
+if(!data.mood||typeof data.mood!=='object')data.mood={};
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function safe(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function applyTheme(){document.body.classList.remove('dreamy','moonlit','army');if(data.theme!=='soft')document.body.classList.add(data.theme);document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===data.theme))}
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{data.theme=b.dataset.themeChoice;persist();applyTheme()}));
+function addFrom(inputId,arrayName){const el=document.getElementById(inputId),value=el.value.trim();if(!value)return;data[arrayName].push(arrayName==='tasks'?{text:value,done:false}:value);el.value='';persist();render()}
+function renderItems(id,arr,type){const el=document.getElementById(id);el.innerHTML='';if(!arr.length){el.innerHTML='<p class="muted">Nothing here yet. Add your first one above ✨</p>';return}arr.forEach((item,i)=>{const text=type==='tasks'?(typeof item==='string'?item:item.text||''):item;const done=type==='tasks'&&typeof item==='object'&&item.done;const row=document.createElement('div');row.className='item'+(done?' done':'');row.innerHTML=(type==='tasks'?'<input type="checkbox" '+(done?'checked':'')+' aria-label="Complete task">':'')+'<span>'+safe(text)+'</span><button type="button" aria-label="Delete">✕</button>';if(type==='tasks')row.querySelector('input').addEventListener('change',e=>{if(typeof data.tasks[i]==='string')data.tasks[i]={text:data.tasks[i],done:e.target.checked};else data.tasks[i].done=e.target.checked;persist();render()});row.querySelector('button').addEventListener('click',()=>{arr.splice(i,1);persist();render()});el.appendChild(row)})}
+function render(){renderItems('taskList',data.tasks,'tasks');renderItems('homeTasks',data.tasks.slice(0,5),'tasks');renderItems('habitList',data.habits,'habits');renderItems('goalList',data.goals,'goals');renderItems('bookList',data.books,'books');const done=data.tasks.filter(t=>typeof t==='object'&&t.done).length;document.getElementById('taskStat').textContent=done+'/'+data.tasks.length;document.getElementById('habitStat').textContent='0/'+data.habits.length;document.getElementById('bookStat').textContent=data.books.length;document.getElementById('goalStat').textContent=data.goals.length;document.getElementById('waterCount').textContent=data.water[today]||0;document.getElementById('moodSelect').value=data.mood[today]||'';document.getElementById('moodSaved').textContent=data.mood[today]?'Saved for today':'';document.getElementById('visionNote').value=data.vision||'';document.getElementById('journalEntry').value=(data.journal||{})[today]||'';applyTheme()}
+document.getElementById('addTask').addEventListener('click',()=>addFrom('taskInput','tasks'));document.getElementById('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addFrom('taskInput','tasks')});
+document.getElementById('addHabit').addEventListener('click',()=>addFrom('habitInput','habits'));document.getElementById('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter')addFrom('habitInput','habits')});
+document.getElementById('addGoal').addEventListener('click',()=>addFrom('goalInput','goals'));document.getElementById('goalInput').addEventListener('keydown',e=>{if(e.key==='Enter')addFrom('goalInput','goals')});
+document.getElementById('addBook').addEventListener('click',()=>addFrom('bookInput','books'));document.getElementById('bookInput').addEventListener('keydown',e=>{if(e.key==='Enter')addFrom('bookInput','books')});
+document.getElementById('waterPlus').addEventListener('click',()=>{data.water[today]=(data.water[today]||0)+1;persist();render()});document.getElementById('waterMinus').addEventListener('click',()=>{data.water[today]=Math.max(0,(data.water[today]||0)-1);persist();render()});
+document.getElementById('moodSelect').addEventListener('change',e=>{data.mood[today]=e.target.value;persist();render()});
+document.getElementById('saveVision').addEventListener('click',()=>{data.vision=document.getElementById('visionNote').value;persist();document.getElementById('visionSaved').textContent=' Saved ✓'});
+document.getElementById('saveJournal').addEventListener('click',()=>{data.journal=data.journal||{};data.journal[today]=document.getElementById('journalEntry').value;persist();document.getElementById('journalSaved').textContent=' Saved ✓'});
+document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('calendarMonth').textContent=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});
+const cal=document.getElementById('calendarGrid');['S','M','T','W','T','F','S'].forEach(d=>{const x=document.createElement('div');x.textContent=d;x.className='muted';cal.appendChild(x)});const first=new Date(date.getFullYear(),date.getMonth(),1).getDay(),days=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();for(let i=0;i<first;i++)cal.appendChild(document.createElement('div'));for(let d=1;d<=days;d++){const x=document.createElement('div');x.textContent=d;x.style.padding='10px 3px';x.style.borderRadius='9px';if(d===date.getDate()){x.style.background='var(--accent)';x.style.color='white'}cal.appendChild(x)}
+render();
+</script>
+</body></html>
