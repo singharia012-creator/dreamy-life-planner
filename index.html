@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211a36">
+<meta name="description" content="A dreamy personal life planner for your goals, habits, routines and everyday moments.">
+<title>Dreamy Life Planner</title>
+<style>
+:root{--bg:#f7f1e9;--panel:#fffaf4;--panel2:#f0e5dc;--ink:#463b43;--muted:#8c7c80;--accent:#a77f91;--accent2:#d9b8bd;--line:#eadbd4;--shadow:0 12px 35px #604b4b12;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;transition:.3s;background-image:radial-gradient(circle at 8% 8%,#ead6d433,transparent 28%),radial-gradient(circle at 90% 30%,#d9c7e233,transparent 30%)}
+body.dreamy{--bg:#171426;--panel:#252039;--panel2:#302943;--ink:#f4eefa;--muted:#b9adc9;--accent:#c5a4ec;--accent2:#8d75b6;--line:#403653;--shadow:0 15px 40px #09071155;background-image:radial-gradient(circle at 12% 10%,#6d559933,transparent 28%),radial-gradient(circle at 88% 30%,#54427633,transparent 30%)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:22px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;min-height:100vh}
+.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 15px;box-shadow:var(--shadow);height:calc(100vh - 44px);position:sticky;top:22px;display:flex;flex-direction:column}
+.brand{font-family:var(--serif);font-size:23px;line-height:1.1;margin:4px 8px 5px}.brand small{display:block;font:10px system-ui;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:8px}.side-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:28px 10px 10px;text-transform:uppercase}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:13px;font-size:13px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--ink)}.nav .ico{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto}.theme-btn,.soft-btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 13px;border-radius:12px;width:100%;font-size:12px}
+main{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin:3px 0 20px;gap:12px}.date-label{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:8px}.pill{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:30px;padding:9px 13px;font-size:12px}
+.mobile-head{display:none}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(115deg,#e9d8d0,#f6e9df 58%,#e8dce9);color:#59464c;border-radius:25px;padding:27px 30px;position:relative;overflow:hidden;min-height:190px;box-shadow:var(--shadow)}
+body.dreamy .hero{background:linear-gradient(115deg,#47365f,#30294d 58%,#5a4770);color:#f7efff}
+.hero:after{content:"✦  ✧   ☾";position:absolute;right:35px;top:20px;font-size:55px;letter-spacing:8px;opacity:.22}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.7}.hero h1{font:clamp(28px,4vw,43px) var(--serif);font-weight:400;margin:12px 0 8px}.hero p{font-size:13px;opacity:.8;margin:0}.hero-bottom{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}.hero-chip{font-size:11px;padding:8px 12px;background:#ffffff55;border:1px solid #ffffff66;border-radius:30px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:25px 2px 13px;gap:12px}.section-head h2{font:23px var(--serif);font-weight:400;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.text-btn{border:0;background:none;color:var(--accent);font-size:12px}
+.grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font:29px var(--serif);margin:9px 0 3px}.stat-note{font-size:10px;color:var(--muted)}.dash-grid{grid-template-columns:1.15fr .85fr}.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:10px;font-size:12px;padding:9px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--accent);width:16px;height:16px}.task.done span{text-decoration:line-through;color:var(--muted)}.progress{height:7px;border-radius:10px;background:var(--panel2);overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:var(--accent);border-radius:10px;width:0;transition:.3s}
+.quote{font:19px/1.45 var(--serif);margin:8px 0 12px}.muted{color:var(--muted);font-size:11px}.add-row{display:flex;gap:8px;margin:12px 0}.field{min-width:0;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--ink);outline:none;font-size:12px}.field:focus{border-color:var(--accent)}.add-btn{background:var(--accent);border:0;color:white;border-radius:11px;padding:0 15px;font-size:12px}
+.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-card h3{font:19px var(--serif);font-weight:400;margin:0 0 6px}.feature-card p{color:var(--muted);font-size:11px;line-height:1.5}.feature-icon{font-size:24px;margin-bottom:10px}
+.habit-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.habit-row:last-child{border:0}.habit-check{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:50%;width:30px;height:30px}.habit-check.checked{background:var(--accent);color:white;border-color:var(--accent)}
+.goal{padding:14px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal-top{display:flex;justify-content:space-between;gap:8px;font-size:12px}.goal .progress{margin-top:9px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal-cell{padding:12px 3px;border-radius:10px;background:var(--panel2);font-size:11px}.cal-cell.head{background:transparent;color:var(--muted);font-size:10px}.cal-cell.today{background:var(--accent);color:white}
+.book-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}.book{min-height:125px;border-radius:8px 8px 4px 4px;background:linear-gradient(145deg,#b48a9c,#785b78);color:white;padding:12px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font:14px var(--serif);writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:3px 4px 0 #0001}.book:nth-child(2n){background:linear-gradient(145deg,#b9a2c9,#76618d)}.book:nth-child(3n){background:linear-gradient(145deg,#d0ad8e,#977458)}
+textarea.field{width:100%;min-height:150px;resize:vertical;line-height:1.6}.notice{font-size:10px;color:var(--muted);margin-top:10px}
+.bottom-nav{display:none}.empty{font-size:12px;color:var(--muted);padding:12px 0}
+@media(max-width:850px){.app{grid-template-columns:1fr;padding:14px 14px 90px}.sidebar{display:none}.mobile-head{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 17px}.mobile-head .brand{margin:0}.topbar{margin-bottom:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid{grid-template-columns:1fr}.bottom-nav{display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -8px 25px #0000000c}.bottom-nav button{border:0;background:none;color:var(--muted);font-size:9px;display:grid;gap:3px;justify-items:center;padding:4px}.bottom-nav button.active{color:var(--accent)}.bottom-nav span{font-size:18px}.two-col,.three-col{grid-template-columns:1fr 1fr}.hero{padding:23px;min-height:175px}.hero:after{right:12px;font-size:35px}.section-head{margin-top:21px}}
+@media(max-width:430px){.two-col,.three-col{grid-template-columns:1fr}.book-shelf{grid-template-columns:repeat(4,1fr)}.book{min-height:105px;font-size:12px}.pill{padding:8px 10px}.hero h1{font-size:31px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Dreamy Life <small>your little universe</small></div>
+  <div class="side-label">Workspace</div>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+    <button data-page="planner"><span class="ico">✎</span>Daily planner</button>
+    <button data-page="calendar"><span class="ico">▦</span>Calendar</button>
+    <button data-page="habits"><span class="ico">✿</span>Habits</button>
+    <button data-page="goals"><span class="ico">☆</span>Goals</button>
+    <button data-page="selfcare"><span class="ico">☾</span>Self-care</button>
+    <button data-page="library"><span class="ico">▤</span>My library</button>
+    <button data-page="vision"><span class="ico">♡</span>Vision board</button>
+    <button data-page="journal"><span class="ico">✧</span>Journal</button>
+  </nav>
+  <div class="side-bottom"><button class="theme-btn" id="themeToggle">☾ &nbsp; Switch to dreamy theme</button><p class="notice">A gentle space to plan the life you're building.</p></div>
+</aside>
+<main>
+  <div class="mobile-head"><div class="brand">Dreamy Life <small>your little universe</small></div><button class="pill" id="mobileTheme">☾ Theme</button></div>
+  <div class="topbar"><div class="date-label" id="todayLabel"></div><div class="top-actions"><button class="pill" id="themeTop">✧ Change theme</button></div></div>
+
+  <section class="page active" id="page-home">
+    <div class="hero"><div class="eyebrow">A fresh page, a fresh beginning</div><h1 id="greeting">Hello, dreamer ✿</h1><p>Little by little, a little becomes a lot.</p><div class="hero-bottom"><span class="hero-chip" id="heroDate">Today is your day</span><span class="hero-chip">♡ Make room for what matters</span></div></div>
+    <div class="grid stats">
+      <div class="card"><div class="stat-label">Today's tasks</div><div class="stat-value" id="taskStat">0/0</div><div class="stat-note">small steps count</div></div>
+      <div class="card"><div class="stat-label">Habits completed</div><div class="stat-value" id="habitStat">0/0</div><div class="stat-note">show up for yourself</div></div>
+      <div class="card"><div class="stat-label">Water today</div><div class="stat-value" id="waterStat">0</div><div class="stat-note">glasses logged</div></div>
+      <div class="card"><div class="stat-label">Goals in progress</div><div class="stat-value" id="goalStat">0</div><div class="stat-note">your dreams matter</div></div>
+    </div>
+    <div class="section-head"><div><h2>Your little overview</h2><p>A calm check-in with today.</p></div><button class="text-btn" data-go="planner">Open planner →</button></div>
+    <div class="grid dash-grid">
+      <div class="card"><div class="section-head" style="margin:0 0 7px"><div><h2 style="font-size:19px">Today's to-dos</h2><p>One thing at a time.</p></div><button class="text-btn" data-go="planner">See all</button></div><div id="homeTasks" class="task-list"></div><div class="progress"><span id="taskProgress"></span></div></div>
+      <div class="card"><div class="eyebrow">A gentle reminder</div><div class="quote">“You do not have to bloom all at once.”</div><p class="muted">Rest, reset, and begin again whenever you need.</p><div style="font-size:27px;text-align:right">✿ ✧ ☾</div></div>
+    </div>
+    <div class="section-head"><div><h2>Your spaces</h2><p>Everything you need, in one little home.</p></div></div>
+    <div class="grid three-col">
+      <div class="card feature-card"><div class="feature-icon">✿</div><h3>Grow gently</h3><p>Build habits that support the person you're becoming.</p><button class="text-btn" data-go="habits">Track habits →</button></div>
+      <div class="card feature-card"><div class="feature-icon">☆</div><h3>Dream boldly</h3><p>Keep your goals close and celebrate every milestone.</p><button class="text-btn" data-go="goals">View goals →</button></div>
+      <div class="card feature-card"><div class="feature-icon">☾</div><h3>Care for you</h3><p>Make time for water, rest, movement and calm.</p><button class="text-btn" data-go="selfcare">Self-care →</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-planner">
+    <div class="section-head"><div><h2>Daily planner</h2><p>Turn your intentions into gentle action.</p></div></div>
+    <div class="card"><div class="eyebrow">Your focus for today</div><div class="add-row"><input class="field" id="taskInput" placeholder="Add a task or intention…"><button class="add-btn" id="addTask">＋ Add</button></div><div id="taskList" class="task-list"></div><div class="progress"><span id="plannerProgress"></span></div><p class="notice">Your tasks are saved on this device.</p></div>
+    <div class="section-head"><div><h2>Today's note</h2><p>What matters most today?</p></div></div>
+    <div class="card"><textarea class="field" id="dailyNote" placeholder="Today, I want to focus on…"></textarea></div>
+  </section>
+
+  <section class="page" id="page-calendar">
+    <div class="section-head"><div><h2>Your calendar</h2><p>A little space for everything ahead.</p></div><div><button class="pill" id="prevMonth">‹</button> <button class="pill" id="nextMonth">›</button></div></div>
+    <div class="card"><h3 id="monthTitle" style="font:21px var(--serif);font-weight:400"></h3><div class="calendar" id="calendarGrid"></div></div>
+    <p class="notice">Your calendar begins with today's month. Event planning will be added in the next build step.</p>
+  </section>
+
+  <section class="page" id="page-habits">
+    <div class="section-head"><div><h2>Little habits, big changes</h2><p>Celebrate the promises you keep to yourself.</p></div></div>
+    <div class="card"><div class="add-row"><input class="field" id="habitInput" placeholder="Add a habit…"><button class="add-btn" id="addHabit">＋ Add</button></div><div id="habitList"></div></div>
+  </section>
+
+  <section class="page" id="page-goals">
+    <div class="section-head"><div><h2>Dreams & goals</h2><p>Give your dreams a place to grow.</p></div></div>
+    <div class="card"><div class="add-row"><input class="field" id="goalInput" placeholder="A goal you're working towards…"><button class="add-btn" id="addGoal">＋ Add</button></div><div id="goalList"></div></div>
+  </section>
+
+  <section class="page" id="page-selfcare">
+    <div class="section-head"><div><h2>Your self-care corner</h2><p>Taking care of yourself is productive, too.</p></div></div>
+    <div class="grid two-col">
+      <div class="card"><div class="feature-icon">💧</div><h3 style="font:20px var(--serif);font-weight:400">Water tracker</h3><div class="stat-value"><span id="waterCount">0</span> / 8</div><p class="muted">glasses today</p><div class="progress"><span id="waterProgress"></span></div><div class="add-row"><button class="add-btn" id="waterMinus">−</button><button class="add-btn" id="waterPlus">＋ Add a glass</button></div></div>
+      <div class="card"><div class="feature-icon">☾</div><h3 style="font:20px var(--serif);font-weight:400">Sleep check-in</h3><p class="muted">How many hours did you sleep?</p><div class="add-row"><input class="field" id="sleepInput" type="number" min="0" max="24" step=".5" placeholder="e.g. 7.5"><button class="add-btn" id="saveSleep">Save</button></div><div class="stat-value" id="sleepValue">—</div><p class="muted">hours recorded</p></div>
+      <div class="card"><div class="feature-icon">♡</div><h3 style="font:20px var(--serif);font-weight:400">Mood check-in</h3><p class="muted">How are you feeling today?</p><div class="add-row" style="flex-wrap:wrap"><button class="pill mood">😊</button><button class="pill mood">😌</button><button class="pill mood">🥰</button><button class="pill mood">😴</button><button class="pill mood">🌧️</button></div><div id="moodValue" class="muted">No mood selected yet.</div></div>
+      <div class="card"><div class="feature-icon">🌱</div><h3 style="font:20px var(--serif);font-weight:400">Movement</h3><p class="muted">Did you make time to move today?</p><button class="pill" id="movementBtn">Mark movement complete</button><p id="movementValue" class="muted">A walk, stretch or workout all count.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-library">
+    <div class="section-head"><div><h2>Your little library</h2><p>Collect stories, ideas and pages to remember.</p></div></div>
+    <div class="card"><div class="add-row"><input class="field" id="bookInput" placeholder="Add a book title…"><button class="add-btn" id="addBook">＋ Add</button></div><div id="bookShelf" class="book-shelf"></div><div id="bookEmpty" class="empty">Your bookshelf is waiting for its first story. 📚</div></div>
+  </section>
+
+  <section class="page" id="page-vision">
+    <div class="section-head"><div><h2>Your vision board</h2><p>Keep the feeling of the life you're creating close.</p></div></div>
+    <div class="grid three-col">
+      <div class="card feature-card"><div class="feature-icon">🎓</div><h3>Career & growth</h3><p>Keep learning. Keep showing up. Trust your progress.</p></div>
+      <div class="card feature-card"><div class="feature-icon">🌷</div><h3>Health & happiness</h3><p>Build a life that feels as good as it looks.</p></div>
+      <div class="card feature-card"><div class="feature-icon">✈️</div><h3>Experiences</h3><p>Make memories, explore places and stay curious.</p></div>
+    </div>
+    <div class="card" style="margin-top:13px"><h3 style="font:20px var(--serif);font-weight:400">My vision for this year</h3><textarea class="field" id="visionNote" placeholder="Describe the life you are working towards…"></textarea><p class="notice">You can add your own words here. Image uploads and draggable vision-board cards are planned for a later update.</p></div>
+  </section>
+
+  <section class="page" id="page-journal">
+    <div class="section-head"><div><h2>Dear diary…</h2><p>A safe little corner for your thoughts.</p></div></div>
+    <div class="card"><div class="eyebrow" id="journalDate"></div><textarea class="field" id="journalEntry" placeholder="Today I feel…&#10;Something I'm grateful for…&#10;Something I learned…"></textarea><div class="add-row"><button class="add-btn" id="saveJournal">Save today's entry</button><span id="journalSaved" class="muted" style="align-self:center"></span></div></div>
+  </section>
+</main>
+</div>
+<nav class="bottom-nav" id="bottomNav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="planner"><span>✎</span>Plan</button><button data-page="habits"><span>✿</span>Habits</button><button data-page="goals"><span>☆</span>Goals</button><button data-page="selfcare"><span>☾</span>Care</button><button data-page="journal"><span>✧</span>Journal</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=new Date().toISOString().slice(0,10);
+const defaults={tasks:[],habits:['Drink water','Read 10 pages','Study with focus','Move my body'],goals:[],books:[],water:{},sleep:{},mood:{},movement:{},notes:{},journal:{},vision:'',theme:'soft'};
+let data;try{data=JSON.parse(localStorage.getItem('dreamyPlannerData'))||{}}catch(e){data={}}
+data={...defaults,...data};data.tasks=data.tasks||[];data.habits=data.habits||[];data.goals=data.goals||[];data.books=data.books||[];
+function save(){localStorage.setItem('dreamyPlannerData',JSON.stringify(data));renderAll()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const date=new Date();$('todayLabel').textContent=date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('heroDate').textContent=date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('journalDate').textContent=date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+$('greeting').textContent=(date.getHours()<12?'Good morning':date.getHours()<17?'Good afternoon':'Good evening')+', dreamer ✿';
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function theme(){document.body.classList.toggle('dreamy',data.theme==='dreamy');let label=data.theme==='dreamy'?'☼ Switch to soft theme':'☾ Switch to dreamy theme';$('themeToggle').textContent=label}
+function toggleTheme(){data.theme=data.theme==='dreamy'?'soft':'dreamy';localStorage.setItem('dreamyPlannerData',JSON.stringify(data));theme()}
+['themeToggle','themeTop','mobileTheme'].forEach(id=>$(id).addEventListener('click',toggleTheme));
+function addTask(){let v=$('taskInput').value.trim();if(!v)return;data.tasks.push({text:v,done:false});$('taskInput').value='';save()}
+$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+$('dailyNote').value=data.notes[todayKey]||'';$('dailyNote').addEventListener('input',e=>{data.notes[todayKey]=e.target.value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data))});
+function renderTasks(){let html=data.tasks.length?data.tasks.map((t,i)=>`<label class="task ${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${esc(t.text)}</span><button class="text-btn" data-delete-task="${i}" aria-label="Delete task">×</button></label>`).join(''):'<div class="empty">No tasks yet. Add one small thing to begin.</div>';['taskList','homeTasks'].forEach(id=>$(id).innerHTML=html);document.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{data.tasks[+el.dataset.task].done=el.checked;save()});document.querySelectorAll('[data-delete-task]').forEach(el=>el.onclick=()=>{data.tasks.splice(+el.dataset.deleteTask,1);save()});let done=data.tasks.filter(t=>t.done).length,pct=data.tasks.length?done/data.tasks.length*100:0;$('taskStat').textContent=done+'/'+data.tasks.length;$('taskProgress').style.width=pct+'%';$('plannerProgress').style.width=pct+'%'}
+function addHabit(){let v=$('habitInput').value.trim();if(!v)return;data.habits.push(v);$('habitInput').value='';save()}
+$('addHabit').onclick=addHabit;$('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit()});
+function renderHabits(){let checks=data.habitChecks||{};let done=0;let html=data.habits.map((h,i)=>{let yes=!!(checks[todayKey]&&checks[todayKey][i]);if(yes)done++;return `<div class="habit-row"><span>✿ &nbsp;${esc(h)}</span><div><button class="habit-check ${yes?'checked':''}" data-habit="${i}">${yes?'✓':'○'}</button> <button class="text-btn" data-habit-delete="${i}">×</button></div></div>`}).join('')||'<div class="empty">Add your first habit above.</div>';$('habitList').innerHTML=html;$('habitStat').textContent=done+'/'+data.habits.length;document.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{data.habitChecks=data.habitChecks||{};data.habitChecks[todayKey]=data.habitChecks[todayKey]||{};let i=+b.dataset.habit;data.habitChecks[todayKey][i]=!data.habitChecks[todayKey][i];save()});document.querySelectorAll('[data-habit-delete]').forEach(b=>b.onclick=()=>{data.habits.splice(+b.dataset.habitDelete,1);save()})}
+function addGoal(){let v=$('goalInput').value.trim();if(!v)return;data.goals.push({text:v,pct:0});$('goalInput').value='';save()}
+$('addGoal').onclick=addGoal;$('goalInput').addEventListener('keydown',e=>{if(e.key==='Enter')addGoal()});
+function renderGoals(){$('goalStat').textContent=data.goals.length;$('goalList').innerHTML=data.goals.map((g,i)=>`<div class="goal"><div class="goal-top"><span>☆ &nbsp;${esc(g.text)}</span><span>${g.pct}% <button class="text-btn" data-goal-del="${i}">×</button></span></div><input type="range" min="0" max="100" value="${g.pct}" data-goal="${i}" style="width:100%;accent-color:var(--accent)"><div class="progress"><span style="width:${g.pct}%"></span></div></div>`).join('')||'<div class="empty">Your goals will find a home here. Add one above.</div>';document.querySelectorAll('[data-goal]').forEach(el=>el.oninput=()=>{data.goals[+el.dataset.goal].pct=+el.value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data));renderGoals();$('goalStat').textContent=data.goals.length});document.querySelectorAll('[data-goal-del]').forEach(el=>el.onclick=()=>{data.goals.splice(+el.dataset.goalDel,1);save()})}
+function water(){return data.water[todayKey]||0}function renderCare(){$('waterCount').textContent=water();$('waterStat').textContent=water();$('waterProgress').style.width=Math.min(100,water()/8*100)+'%';$('sleepValue').textContent=data.sleep[todayKey]??'—';$('moodValue').textContent=data.mood[todayKey]?'Your mood: '+data.mood[todayKey]:'No mood selected yet.';$('movementValue').textContent=data.movement[todayKey]?'Lovely! You made time for movement today.':'A walk, stretch or workout all count.';$('movementBtn').textContent=data.movement[todayKey]?'✓ Movement completed':'Mark movement complete'}
+$('waterPlus').onclick=()=>{data.water[todayKey]=Math.min(30,water()+1);save()};$('waterMinus').onclick=()=>{data.water[todayKey]=Math.max(0,water()-1);save()};$('saveSleep').onclick=()=>{let v=parseFloat($('sleepInput').value);if(!Number.isNaN(v)&&v>=0&&v<=24){data.sleep[todayKey]=v;save()}};document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{data.mood[todayKey]=b.textContent;save()});$('movementBtn').onclick=()=>{data.movement[todayKey]=!data.movement[todayKey];save()};
+function addBook(){let v=$('bookInput').value.trim();if(!v)return;data.books.push(v);$('bookInput').value='';save()}$('addBook').onclick=addBook;$('bookInput').addEventListener('keydown',e=>{if(e.key==='Enter')addBook()});function renderBooks(){$('bookShelf').innerHTML=data.books.map(b=>`<div class="book" title="${esc(b)}">${esc(b)}</div>`).join('');$('bookEmpty').style.display=data.books.length?'none':'block'}
+$('visionNote').value=data.vision||'';$('visionNote').addEventListener('input',e=>{data.vision=e.target.value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data))});
+$('journalEntry').value=data.journal[todayKey]||'';$('saveJournal').onclick=()=>{data.journal[todayKey]=$('journalEntry').value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data));$('journalSaved').textContent='Saved on this device ✓';setTimeout(()=>$('journalSaved').textContent='',2500)};
+let month=new Date(date.getFullYear(),date.getMonth(),1);function renderCalendar(){let y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'});let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="cal-cell head">${x}</div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++){let isToday=d===date.getDate()&&m===date.getMonth()&&y===date.getFullYear();h+=`<div class="cal-cell ${isToday?'today':''}">${d}</div>`}$('calendarGrid').innerHTML=h}
+$('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
+function renderAll(){theme();renderTasks();renderHabits();renderGoals();renderCare();renderBooks();renderCalendar()}
+renderAll();
+</script>
+</body>
+</html>
