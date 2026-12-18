@@ -1,4 +1,4 @@
-<!doctype html>
+
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -115,64 +115,7 @@ textarea.field{width:100%;min-height:150px;resize:vertical;line-height:1.6}.noti
       <div class="card"><div class="feature-icon">🌱</div><h3 style="font:20px var(--serif);font-weight:400">Movement</h3><p class="muted">Did you make time to move today?</p><button class="pill" id="movementBtn">Mark movement complete</button><p id="movementValue" class="muted">A walk, stretch or workout all count.</p></div>
     </div>
   </section>
-
-  <section class="page" id="page-library">
-    <div class="section-head"><div><h2>Your little library</h2><p>Collect stories, ideas and pages to remember.</p></div></div>
-    <div class="card"><div class="add-row"><input class="field" id="bookInput" placeholder="Add a book title…"><button class="add-btn" id="addBook">＋ Add</button></div><div id="bookShelf" class="book-shelf"></div><div id="bookEmpty" class="empty">Your bookshelf is waiting for its first story. 📚</div></div>
-  </section>
-
-  <section class="page" id="page-vision">
-    <div class="section-head"><div><h2>Your vision board</h2><p>Keep the feeling of the life you're creating close.</p></div></div>
-    <div class="grid three-col">
-      <div class="card feature-card"><div class="feature-icon">🎓</div><h3>Career & growth</h3><p>Keep learning. Keep showing up. Trust your progress.</p></div>
-      <div class="card feature-card"><div class="feature-icon">🌷</div><h3>Health & happiness</h3><p>Build a life that feels as good as it looks.</p></div>
-      <div class="card feature-card"><div class="feature-icon">✈️</div><h3>Experiences</h3><p>Make memories, explore places and stay curious.</p></div>
-    </div>
-    <div class="card" style="margin-top:13px"><h3 style="font:20px var(--serif);font-weight:400">My vision for this year</h3><textarea class="field" id="visionNote" placeholder="Describe the life you are working towards…"></textarea><p class="notice">You can add your own words here. Image uploads and draggable vision-board cards are planned for a later update.</p></div>
-  </section>
-
-  <section class="page" id="page-journal">
-    <div class="section-head"><div><h2>Dear diary…</h2><p>A safe little corner for your thoughts.</p></div></div>
-    <div class="card"><div class="eyebrow" id="journalDate"></div><textarea class="field" id="journalEntry" placeholder="Today I feel…&#10;Something I'm grateful for…&#10;Something I learned…"></textarea><div class="add-row"><button class="add-btn" id="saveJournal">Save today's entry</button><span id="journalSaved" class="muted" style="align-self:center"></span></div></div>
-  </section>
-</main>
-</div>
-<nav class="bottom-nav" id="bottomNav">
-  <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="planner"><span>✎</span>Plan</button><button data-page="habits"><span>✿</span>Habits</button><button data-page="goals"><span>☆</span>Goals</button><button data-page="selfcare"><span>☾</span>Care</button><button data-page="journal"><span>✧</span>Journal</button>
-</nav>
-<script>
-const $=id=>document.getElementById(id);
-const todayKey=new Date().toISOString().slice(0,10);
-const defaults={tasks:[],habits:['Drink water','Read 10 pages','Study with focus','Move my body'],goals:[],books:[],water:{},sleep:{},mood:{},movement:{},notes:{},journal:{},vision:'',theme:'soft'};
-let data;try{data=JSON.parse(localStorage.getItem('dreamyPlannerData'))||{}}catch(e){data={}}
-data={...defaults,...data};data.tasks=data.tasks||[];data.habits=data.habits||[];data.goals=data.goals||[];data.books=data.books||[];
-function save(){localStorage.setItem('dreamyPlannerData',JSON.stringify(data));renderAll()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const date=new Date();$('todayLabel').textContent=date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('heroDate').textContent=date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('journalDate').textContent=date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-$('greeting').textContent=(date.getHours()<12?'Good morning':date.getHours()<17?'Good afternoon':'Good evening')+', dreamer ✿';
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-function theme(){document.body.classList.toggle('dreamy',data.theme==='dreamy');let label=data.theme==='dreamy'?'☼ Switch to soft theme':'☾ Switch to dreamy theme';$('themeToggle').textContent=label}
-function toggleTheme(){data.theme=data.theme==='dreamy'?'soft':'dreamy';localStorage.setItem('dreamyPlannerData',JSON.stringify(data));theme()}
-['themeToggle','themeTop','mobileTheme'].forEach(id=>$(id).addEventListener('click',toggleTheme));
-function addTask(){let v=$('taskInput').value.trim();if(!v)return;data.tasks.push({text:v,done:false});$('taskInput').value='';save()}
-$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
-$('dailyNote').value=data.notes[todayKey]||'';$('dailyNote').addEventListener('input',e=>{data.notes[todayKey]=e.target.value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data))});
-function renderTasks(){let html=data.tasks.length?data.tasks.map((t,i)=>`<label class="task ${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${esc(t.text)}</span><button class="text-btn" data-delete-task="${i}" aria-label="Delete task">×</button></label>`).join(''):'<div class="empty">No tasks yet. Add one small thing to begin.</div>';['taskList','homeTasks'].forEach(id=>$(id).innerHTML=html);document.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{data.tasks[+el.dataset.task].done=el.checked;save()});document.querySelectorAll('[data-delete-task]').forEach(el=>el.onclick=()=>{data.tasks.splice(+el.dataset.deleteTask,1);save()});let done=data.tasks.filter(t=>t.done).length,pct=data.tasks.length?done/data.tasks.length*100:0;$('taskStat').textContent=done+'/'+data.tasks.length;$('taskProgress').style.width=pct+'%';$('plannerProgress').style.width=pct+'%'}
-function addHabit(){let v=$('habitInput').value.trim();if(!v)return;data.habits.push(v);$('habitInput').value='';save()}
-$('addHabit').onclick=addHabit;$('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit()});
-function renderHabits(){let checks=data.habitChecks||{};let done=0;let html=data.habits.map((h,i)=>{let yes=!!(checks[todayKey]&&checks[todayKey][i]);if(yes)done++;return `<div class="habit-row"><span>✿ &nbsp;${esc(h)}</span><div><button class="habit-check ${yes?'checked':''}" data-habit="${i}">${yes?'✓':'○'}</button> <button class="text-btn" data-habit-delete="${i}">×</button></div></div>`}).join('')||'<div class="empty">Add your first habit above.</div>';$('habitList').innerHTML=html;$('habitStat').textContent=done+'/'+data.habits.length;document.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{data.habitChecks=data.habitChecks||{};data.habitChecks[todayKey]=data.habitChecks[todayKey]||{};let i=+b.dataset.habit;data.habitChecks[todayKey][i]=!data.habitChecks[todayKey][i];save()});document.querySelectorAll('[data-habit-delete]').forEach(b=>b.onclick=()=>{data.habits.splice(+b.dataset.habitDelete,1);save()})}
-function addGoal(){let v=$('goalInput').value.trim();if(!v)return;data.goals.push({text:v,pct:0});$('goalInput').value='';save()}
-$('addGoal').onclick=addGoal;$('goalInput').addEventListener('keydown',e=>{if(e.key==='Enter')addGoal()});
-function renderGoals(){$('goalStat').textContent=data.goals.length;$('goalList').innerHTML=data.goals.map((g,i)=>`<div class="goal"><div class="goal-top"><span>☆ &nbsp;${esc(g.text)}</span><span>${g.pct}% <button class="text-btn" data-goal-del="${i}">×</button></span></div><input type="range" min="0" max="100" value="${g.pct}" data-goal="${i}" style="width:100%;accent-color:var(--accent)"><div class="progress"><span style="width:${g.pct}%"></span></div></div>`).join('')||'<div class="empty">Your goals will find a home here. Add one above.</div>';document.querySelectorAll('[data-goal]').forEach(el=>el.oninput=()=>{data.goals[+el.dataset.goal].pct=+el.value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data));renderGoals();$('goalStat').textContent=data.goals.length});document.querySelectorAll('[data-goal-del]').forEach(el=>el.onclick=()=>{data.goals.splice(+el.dataset.goalDel,1);save()})}
-function water(){return data.water[todayKey]||0}function renderCare(){$('waterCount').textContent=water();$('waterStat').textContent=water();$('waterProgress').style.width=Math.min(100,water()/8*100)+'%';$('sleepValue').textContent=data.sleep[todayKey]??'—';$('moodValue').textContent=data.mood[todayKey]?'Your mood: '+data.mood[todayKey]:'No mood selected yet.';$('movementValue').textContent=data.movement[todayKey]?'Lovely! You made time for movement today.':'A walk, stretch or workout all count.';$('movementBtn').textContent=data.movement[todayKey]?'✓ Movement completed':'Mark movement complete'}
-$('waterPlus').onclick=()=>{data.water[todayKey]=Math.min(30,water()+1);save()};$('waterMinus').onclick=()=>{data.water[todayKey]=Math.max(0,water()-1);save()};$('saveSleep').onclick=()=>{let v=parseFloat($('sleepInput').value);if(!Number.isNaN(v)&&v>=0&&v<=24){data.sleep[todayKey]=v;save()}};document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{data.mood[todayKey]=b.textContent;save()});$('movementBtn').onclick=()=>{data.movement[todayKey]=!data.movement[todayKey];save()};
-function addBook(){let v=$('bookInput').value.trim();if(!v)return;data.books.push(v);$('bookInput').value='';save()}$('addBook').onclick=addBook;$('bookInput').addEventListener('keydown',e=>{if(e.key==='Enter')addBook()});function renderBooks(){$('bookShelf').innerHTML=data.books.map(b=>`<div class="book" title="${esc(b)}">${esc(b)}</div>`).join('');$('bookEmpty').style.display=data.books.length?'none':'block'}
-$('visionNote').value=data.vision||'';$('visionNote').addEventListener('input',e=>{data.vision=e.target.value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data))});
-$('journalEntry').value=data.journal[todayKey]||'';$('saveJournal').onclick=()=>{data.journal[todayKey]=$('journalEntry').value;localStorage.setItem('dreamyPlannerData',JSON.stringify(data));$('journalSaved').textContent='Saved on this device ✓';setTimeout(()=>$('journalSaved').textContent='',2500)};
-let month=new Date(date.getFullYear(),date.getMonth(),1);function renderCalendar(){let y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'});let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="cal-cell head">${x}</div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++){let isToday=d===date.getDate()&&m===date.getMonth()&&y===date.getFullYear();h+=`<div class="cal-cell ${isToday?'today':''}">${d}</div>`}$('calendarGrid').innerHTML=h}
-$('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
-function renderAll(){theme();renderTasks();renderHabits();renderGoals();renderCare();renderBooks();renderCalendar()}<!doctype html>
+ls(){$('goalStat').textContent=data.goals.length;$('goalList').innerHTML=data.goals.map((g,i)=>`<div class="goal"><div class="goal-top"><span>☆ &nbsp;${esc(g.text)}</span><span>${g.pct}% <button class="text-btn" data-goal-del="${i}">×</button></span></div><input type="range" min="0" max="100" value="${g.pct}" data-goal="${i}" style="width:100%;accent-color:var(--accent)"><div class="progress"><span style="width:${g.pct}%"></span></div></div>`).join('')||'<div class="empty">Your goals will find a home here. Add one above.</div>';document.querySelectorAll('[data-goal]').forEach(
 <html lang="en">
 <head>
 <meta charset="utf-8">
